@@ -1,0 +1,232 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import "./ParticleMesh.css";
+
+type Particle = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  phase: number;
+  pulseRate: number;
+  spark: number;
+};
+
+type Signal = {
+  from: number;
+  to: number;
+  progress: number;
+  speed: number;
+};
+
+const PARTICLE_COUNT = 52;
+const CONNECTION_DISTANCE = 140;
+const MAX_SPEED = 0.28;
+const SIGNAL_SPEED = 0.018;
+
+function createParticles(width: number, height: number): Particle[] {
+  return Array.from({ length: PARTICLE_COUNT }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: (Math.random() - 0.5) * MAX_SPEED,
+    vy: (Math.random() - 0.5) * MAX_SPEED,
+    phase: Math.random() * Math.PI * 2,
+    pulseRate: 0.012 + Math.random() * 0.018,
+    spark: Math.random(),
+  }));
+}
+
+function getTwinkle(particle: Particle, time: number) {
+  const wave = 0.5 + 0.5 * Math.sin(time * particle.pulseRate + particle.phase);
+  return Math.min(1, wave * 0.55 + particle.spark * 0.85);
+}
+
+export function ParticleMesh() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion) return;
+
+    let animationFrame = 0;
+    let isVisible = true;
+    let width = 0;
+    let height = 0;
+    let particles: Particle[] = [];
+    let signals: Signal[] = [];
+    let time = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+
+      width = Math.max(1, Math.floor(rect.width * dpr));
+      height = Math.max(1, Math.floor(rect.height * dpr));
+
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+
+      if (particles.length === 0) {
+        particles = createParticles(width, height);
+      }
+    };
+
+    const spawnSignal = (from: number, to: number) => {
+      if (signals.length > 24) return;
+      signals.push({
+        from,
+        to,
+        progress: 0,
+        speed: SIGNAL_SPEED + Math.random() * 0.012,
+      });
+    };
+
+    const handleVisibilityChange = () => {
+      isVisible = document.visibilityState === "visible";
+      if (isVisible) {
+        animationFrame = requestAnimationFrame(render);
+      }
+    };
+
+    const render = () => {
+      if (!isVisible) return;
+
+      resize();
+      time += 1;
+      ctx.clearRect(0, 0, width, height);
+
+      const twinkles = particles.map((p) => getTwinkle(p, time));
+
+      for (const particle of particles) {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.spark *= 0.965;
+
+        if (Math.random() < 0.004) {
+          particle.spark = 0.75 + Math.random() * 0.25;
+        }
+
+        if (particle.x <= 0 || particle.x >= width) particle.vx *= -1;
+        if (particle.y <= 0 || particle.y >= height) particle.vy *= -1;
+
+        particle.x = Math.max(0, Math.min(width, particle.x));
+        particle.y = Math.max(0, Math.min(height, particle.y));
+      }
+
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const a = particles[i];
+          const b = particles[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const distance = Math.hypot(dx, dy);
+
+          if (distance >= CONNECTION_DISTANCE) continue;
+
+          const proximity = 1 - distance / CONNECTION_DISTANCE;
+          const activity = (twinkles[i] + twinkles[j]) * 0.5;
+          const synapse = (a.spark + b.spark) * 0.35;
+          const opacity = proximity * (0.08 + activity * 0.22 + synapse * 0.35);
+
+          ctx.strokeStyle = `rgba(130, 185, 255, ${opacity})`;
+          ctx.lineWidth = 0.8 + activity * 0.6;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+
+          if (
+            (a.spark > 0.55 || b.spark > 0.55) &&
+            Math.random() < 0.012 * proximity
+          ) {
+            spawnSignal(i, j);
+          }
+        }
+      }
+
+      signals = signals.filter((signal) => {
+        signal.progress += signal.speed;
+        if (signal.progress >= 1) return false;
+
+        const from = particles[signal.from];
+        const to = particles[signal.to];
+        const x = from.x + (to.x - from.x) * signal.progress;
+        const y = from.y + (to.y - from.y) * signal.progress;
+        const fade = 1 - Math.abs(signal.progress - 0.5) * 2;
+
+        ctx.fillStyle = `rgba(180, 230, 255, ${0.35 + fade * 0.55})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 1.2 + fade * 1.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        return true;
+      });
+
+      particles.forEach((particle, index) => {
+        const twinkle = twinkles[index];
+        const radius = 1.1 + twinkle * 2.2;
+        const coreAlpha = 0.25 + twinkle * 0.75;
+
+        if (twinkle > 0.45) {
+          const glow = ctx.createRadialGradient(
+            particle.x,
+            particle.y,
+            0,
+            particle.x,
+            particle.y,
+            radius * 4
+          );
+          glow.addColorStop(0, `rgba(120, 200, 255, ${twinkle * 0.35})`);
+          glow.addColorStop(1, "rgba(120, 200, 255, 0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(particle.x, particle.y, radius * 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = `rgba(210, 235, 255, ${coreAlpha})`;
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (twinkle > 0.72) {
+          ctx.fillStyle = `rgba(255, 255, 255, ${(twinkle - 0.72) * 1.8})`;
+          ctx.beginPath();
+          ctx.arc(particle.x, particle.y, radius * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      animationFrame = requestAnimationFrame(render);
+    };
+
+    const resizeObserver = new ResizeObserver(resize);
+
+    resize();
+    resizeObserver.observe(canvas);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    animationFrame = requestAnimationFrame(render);
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      resizeObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
+
+  return (
+    <canvas ref={canvasRef} className="particle-mesh" aria-hidden="true" />
+  );
+}

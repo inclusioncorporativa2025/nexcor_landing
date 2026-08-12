@@ -8,6 +8,86 @@ const shaderBody = `
 float prm1;
 vec2 bsMo;
 
+float hash1(vec3 p)
+{
+    return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453);
+}
+
+vec3 hash3(vec3 p)
+{
+    return vec3(
+        hash1(p),
+        hash1(p + 17.3),
+        hash1(p + 31.7)
+    );
+}
+
+float worleyEdge(vec3 p)
+{
+    vec3 cell = floor(p);
+    vec3 f = fract(p);
+    float md = 8.0;
+    float md2 = 8.0;
+
+    for (int k = 0; k <= 1; k++) {
+        for (int j = 0; j <= 1; j++) {
+            for (int i = 0; i <= 1; i++) {
+                vec3 g = vec3(float(i), float(j), float(k));
+                vec3 r = g + hash3(cell + g) - f;
+                float d = dot(r, r);
+
+                if (d < md) {
+                    md2 = md;
+                    md = d;
+                } else if (d < md2) {
+                    md2 = d;
+                }
+            }
+        }
+    }
+
+    return md2 - md;
+}
+
+vec3 neuralSparks(vec3 pos, float den, float t)
+{
+    if (den < 0.14) return vec3(0.0);
+
+    vec3 p = pos * 1.62 + vec3(0.0, t * 0.05, 0.0);
+    vec3 cell = floor(p);
+
+    if (hash1(cell) < 0.58) return vec3(0.0);
+
+    float edge = worleyEdge(p);
+    float nodeDist = length(fract(p) - hash3(cell));
+
+    float link = smoothstep(0.03, 0.0, edge - 0.002);
+    float node = exp(-nodeDist * nodeDist * 32.0);
+    float nodeHalo = exp(-nodeDist * nodeDist * 12.0);
+
+    float cellSeed = hash1(cell);
+    float pulse = 0.5 + 0.5 * sin(t * (2.2 + cellSeed * 2.8) + cellSeed * 6.283);
+    float burst = step(0.93, hash1(cell + floor(t * 0.28)));
+
+    float signalPhase = fract(t * (0.22 + cellSeed * 0.32) + hash1(cell + 4.7));
+    float signal = exp(-pow(edge * 17.0 - signalPhase * 0.72, 2.0) * 22.0);
+
+    float intensity =
+        link * (0.12 + signal * 0.95 + pulse * 0.12) +
+        node * pulse * (0.22 + burst * 0.85) +
+        nodeHalo * pulse * 0.08;
+
+    vec3 teal = vec3(0.05, 0.74, 0.68);
+    vec3 purple = vec3(0.51, 0.28, 0.84);
+    vec3 pink = vec3(0.90, 0.13, 0.74);
+
+    vec3 col = mix(teal, purple, smoothstep(0.0, 0.65, intensity));
+    col = mix(col, pink, signal * 0.5 + burst * 0.28);
+
+    float mask = den * den * smoothstep(0.12, 0.42, den);
+    return col * intensity * mask * 0.34;
+}
+
 vec2 map(vec3 p)
 {
     vec2 q = p.xy - disp(p.z);
@@ -61,11 +141,17 @@ vec4 render(vec3 ro, vec3 rd, float time)
 
             float dif = clamp((den - map(pos + 0.5).x) / 5.0, 0.001, 1.0);
 
-            C.xyz *= den * (vec3(0.005, 0.045, 0.075) + 1.5 * dif * vec3(0.033, 0.07, 0.03));
+            C.xyz *= den * (vec3(0.02, 0.10, 0.16) + 1.5 * dif * vec3(0.04, 0.22, 0.28));
+        }
+
+        if (den > 0.14 && mpv.x > 0.52) {
+            vec3 neural = neuralSparks(pos, den, time * 0.34);
+            C.rgb += neural * (1.0 - rez.a);
+            C.a = max(C.a, clamp(length(neural) * 0.72, 0.0, 0.12));
         }
 
         float fogC = exp(t * 0.2 - 2.2);
-        C += vec4(0.06, 0.11, 0.11, 0.1) * clamp(fogC - fogT, 0.0, 1.0);
+        C += vec4(0.03, 0.05, 0.12, 0.1) * clamp(fogC - fogT, 0.0, 1.0);
         fogT = fogC;
 
         rez += C * (1.0 - rez.a);
@@ -122,7 +208,14 @@ void mainImage(out vec4 O, in vec2 u)
     vec3 C = render(P, D, time).rgb;
 
     C = iLerp(C, C.bgr, min(prm1, 0.95));
-    C = pow(C, vec3(0.55, 0.65, 0.6)) * vec3(1.0, 0.97, 0.9);
+
+    vec3 brandCool = vec3(0.10, 0.24, 0.83);
+    vec3 brandMid  = vec3(0.51, 0.28, 0.84);
+    vec3 brandWarm = vec3(0.90, 0.13, 0.74);
+    vec3 brandTint = mix(mix(brandCool, brandMid, prm1), brandWarm, prm1 * 0.65);
+
+    C = pow(C, vec3(0.52, 0.60, 0.72)) * mix(vec3(0.85, 0.88, 1.05), brandTint, 0.42);
+    C = mix(C, C * brandTint * 1.15, 0.18 * prm1);
     C *= pow(16.0 * q.x * q.y * (1.0 - q.x) * (1.0 - q.y), 0.12) * 0.7 + 0.3;
 
     O = vec4(C, 1.0);

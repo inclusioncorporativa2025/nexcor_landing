@@ -10,9 +10,56 @@ html {
   scroll-behavior: smooth;
 }
 
+:root {
+  /* Primarios — azul → magenta */
+  --color-primary-1: #1a3ed3;
+  --color-primary-2: #4754ea;
+  --color-primary-3: #8247d7;
+  --color-primary-4: #a936db;
+  --color-primary-5: #e620bd;
+
+  /* Secundarios — acentos */
+  --color-secondary-1: #0ebdad;
+  --color-secondary-2: #4eadeb;
+  --color-secondary-3: #8f58d2;
+  --color-secondary-4: #ed2f90;
+  --color-secondary-5: #f15862;
+
+  /* Gradientes corporativos */
+  --gradient-primary: linear-gradient(
+    90deg,
+    var(--color-primary-1),
+    var(--color-primary-3),
+    var(--color-primary-5)
+  );
+  --gradient-primary-full: linear-gradient(
+    90deg,
+    var(--color-primary-1),
+    var(--color-primary-2),
+    var(--color-primary-3),
+    var(--color-primary-4),
+    var(--color-primary-5)
+  );
+  --gradient-primary-3: linear-gradient(
+    90deg,
+    var(--color-primary-2),
+    var(--color-primary-3),
+    var(--color-primary-4)
+  );
+}
+
 body {
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   line-height: 1.5;
   background: #030812;
   color: #f4f7fb;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-geist), system-ui, sans-serif;
 }

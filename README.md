@@ -60,3 +60,4 @@ Abre [http://localhost:3000](http://localhost:3000) en el navegador.
 
 Proyecto privado — © Nexcor ia solutions
 
+
