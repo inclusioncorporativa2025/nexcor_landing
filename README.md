@@ -22,7 +22,6 @@ src/
 │   ├── sections/         # Hero, Servicios, Contacto...
 │   └── ui/               # Botones, cards...
 ├── lib/                  # Utilidades y constantes
-└── styles/               # Estilos modulares
 
 public/
 ├── fonts/
@@ -59,4 +58,5 @@ Abre [http://localhost:3000](http://localhost:3000) en el navegador.
 
 ## Licencia
 
-Proyecto privado — © Nexcor
+Proyecto privado — © Nexcor ia solutions
+

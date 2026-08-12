@@ -1,0 +1,31 @@
+.shader-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: auto;
+  opacity: 0;
+  transform: scale(1.07);
+  filter: blur(14px) brightness(1.35) saturate(1.2);
+  transition:
+    opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shader-background--revealing {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0) brightness(1) saturate(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shader-background {
+    transition: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
