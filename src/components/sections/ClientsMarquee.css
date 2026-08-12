@@ -44,6 +44,10 @@
   animation-play-state: paused;
 }
 
+.clients-marquee--paused .clients-marquee__track {
+  animation-play-state: paused;
+}
+
 .clients-marquee__item {
   flex: 0 0 auto;
   display: flex;

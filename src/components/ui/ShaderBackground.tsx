@@ -9,9 +9,16 @@ import {
 } from "@/lib/shaders/proteanClouds";
 import "./ShaderBackground.css";
 
-const RENDER_SCALE = 0.55;
+const DESKTOP_RENDER_SCALE = 0.55;
+const MOBILE_RENDER_SCALE = 0.35;
 const MAX_DPR = 1;
 const MOUSE_SMOOTHING = 0.1;
+
+function getRenderScale() {
+  return window.matchMedia("(max-width: 768px)").matches
+    ? MOBILE_RENDER_SCALE
+    : DESKTOP_RENDER_SCALE;
+}
 
 function createShader(
   gl: WebGLRenderingContext | WebGL2RenderingContext,
@@ -132,20 +139,24 @@ export function ShaderBackground({
     gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
 
     let animationFrame = 0;
-    let isVisible = true;
+    let isTabVisible = document.visibilityState === "visible";
+    let isInView = true;
     let hasNotifiedReady = false;
     let width = 1;
     let height = 1;
     const startTime = performance.now();
+
+    const isActive = () => isTabVisible && isInView;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
       const rect = canvas.getBoundingClientRect();
       const displayWidth = rect.width || window.innerWidth;
       const displayHeight = rect.height || window.innerHeight;
+      const renderScale = getRenderScale();
 
-      width = Math.max(1, Math.floor(displayWidth * dpr * RENDER_SCALE));
-      height = Math.max(1, Math.floor(displayHeight * dpr * RENDER_SCALE));
+      width = Math.max(1, Math.floor(displayWidth * dpr * renderScale));
+      height = Math.max(1, Math.floor(displayHeight * dpr * renderScale));
 
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
@@ -169,14 +180,24 @@ export function ShaderBackground({
     };
 
     const handleVisibilityChange = () => {
-      isVisible = document.visibilityState === "visible";
-      if (isVisible) {
+      isTabVisible = document.visibilityState === "visible";
+      if (isActive()) {
         animationFrame = requestAnimationFrame(render);
       }
     };
 
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        isInView = entry.isIntersecting;
+        if (isActive()) {
+          animationFrame = requestAnimationFrame(render);
+        }
+      },
+      { threshold: 0 }
+    );
+
     const render = (now: number) => {
-      if (!isVisible) return;
+      if (!isActive()) return;
 
       const mouseTarget = mouseTargetRef.current;
       const mouseSmooth = mouseSmoothRef.current;
@@ -201,6 +222,7 @@ export function ShaderBackground({
 
     resize();
     resizeObserver.observe(canvas);
+    intersectionObserver.observe(canvas);
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("resize", resize);
     document.addEventListener("visibilitychange", handleVisibilityChange);
@@ -209,6 +231,7 @@ export function ShaderBackground({
     return () => {
       cancelAnimationFrame(animationFrame);
       resizeObserver.disconnect();
+      intersectionObserver.disconnect();
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", handleVisibilityChange);

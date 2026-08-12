@@ -58,7 +58,10 @@ export function Hero() {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReducedMotion) return;
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const hasHover = window.matchMedia("(hover: hover)").matches;
+
+    if (prefersReducedMotion || isMobile || !hasHover) return;
 
     let animationFrame = 0;
 

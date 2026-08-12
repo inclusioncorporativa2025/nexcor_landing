@@ -20,13 +20,14 @@ type Signal = {
   speed: number;
 };
 
-const PARTICLE_COUNT = 52;
+const PARTICLE_COUNT_DESKTOP = 52;
+const PARTICLE_COUNT_MOBILE = 30;
 const CONNECTION_DISTANCE = 140;
 const MAX_SPEED = 0.28;
 const SIGNAL_SPEED = 0.018;
 
-function createParticles(width: number, height: number): Particle[] {
-  return Array.from({ length: PARTICLE_COUNT }, () => ({
+function createParticles(width: number, height: number, count: number): Particle[] {
+  return Array.from({ length: count }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
     vx: (Math.random() - 0.5) * MAX_SPEED,
@@ -59,12 +60,18 @@ export function ParticleMesh() {
     if (prefersReducedMotion) return;
 
     let animationFrame = 0;
-    let isVisible = true;
+    let isTabVisible = document.visibilityState === "visible";
+    let isInView = true;
     let width = 0;
     let height = 0;
     let particles: Particle[] = [];
     let signals: Signal[] = [];
     let time = 0;
+    const particleCount = window.matchMedia("(max-width: 768px)").matches
+      ? PARTICLE_COUNT_MOBILE
+      : PARTICLE_COUNT_DESKTOP;
+
+    const isActive = () => isTabVisible && isInView;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -79,7 +86,7 @@ export function ParticleMesh() {
       }
 
       if (particles.length === 0) {
-        particles = createParticles(width, height);
+        particles = createParticles(width, height, particleCount);
       }
     };
 
@@ -94,14 +101,24 @@ export function ParticleMesh() {
     };
 
     const handleVisibilityChange = () => {
-      isVisible = document.visibilityState === "visible";
-      if (isVisible) {
+      isTabVisible = document.visibilityState === "visible";
+      if (isActive()) {
         animationFrame = requestAnimationFrame(render);
       }
     };
 
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        isInView = entry.isIntersecting;
+        if (isActive()) {
+          animationFrame = requestAnimationFrame(render);
+        }
+      },
+      { threshold: 0 }
+    );
+
     const render = () => {
-      if (!isVisible) return;
+      if (!isActive()) return;
 
       resize();
       time += 1;
@@ -216,12 +233,14 @@ export function ParticleMesh() {
 
     resize();
     resizeObserver.observe(canvas);
+    intersectionObserver.observe(canvas);
     document.addEventListener("visibilitychange", handleVisibilityChange);
     animationFrame = requestAnimationFrame(render);
 
     return () => {
       cancelAnimationFrame(animationFrame);
       resizeObserver.disconnect();
+      intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);

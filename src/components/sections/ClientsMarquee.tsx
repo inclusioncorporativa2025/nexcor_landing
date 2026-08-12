@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useInViewport } from "@/hooks/useInViewport";
 import "./ClientsMarquee.css";
 
 const clients: { id: string; name: string; logo?: string }[] = [
@@ -16,9 +19,14 @@ const label = "Empresas que ya han trabajado con nosotros";
 
 export function ClientsMarquee() {
   const items = [...clients, ...clients];
+  const { ref: sectionRef, isInViewport } = useInViewport<HTMLElement>();
 
   return (
-    <section className="clients-marquee" aria-label={label}>
+    <section
+      ref={sectionRef}
+      className={`clients-marquee${isInViewport ? "" : " clients-marquee--paused"}`}
+      aria-label={label}
+    >
       <div className="clients-marquee__container">
         <p className="clients-marquee__label">{label}</p>
 

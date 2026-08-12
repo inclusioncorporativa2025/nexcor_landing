@@ -288,6 +288,17 @@
   }
 }
 
+@media (max-width: 768px) {
+  .hero {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 100svh;
+  }
+
+  .hero__content-parallax {
+    transform: none;
+  }
+}
+
 @media (max-width: 640px) {
   .hero__content {
     padding-top: 5rem;
