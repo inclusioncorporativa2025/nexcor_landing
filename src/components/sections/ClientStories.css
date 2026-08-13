@@ -11,14 +11,14 @@
 
 .client-stories__progress {
   height: 1px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--color-border-soft);
   overflow: hidden;
 }
 
 .client-stories__progress-fill {
   display: block;
   height: 100%;
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--gradient-primary-3);
   transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -42,7 +42,7 @@
   height: 2rem;
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(15, 22, 40, 0.55);
   font-size: 1rem;
   line-height: 1;
   cursor: pointer;
@@ -50,7 +50,7 @@
 }
 
 .client-stories__arrow:hover:not(:disabled) {
-  color: #ffffff;
+  color: var(--color-primary-1);
   transform: translateY(-1px);
 }
 
@@ -63,7 +63,7 @@
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.48);
+  color: var(--color-text-muted);
 }
 
 .client-stories__eyebrow {
@@ -72,7 +72,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.42);
+  color: var(--color-text-muted);
 }
 
 .client-stories__body {
@@ -100,7 +100,7 @@
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.03em;
-  color: #f4f7fb;
+  color: var(--color-text-strong);
 }
 
 .client-stories__line {
@@ -147,12 +147,12 @@
   width: 2.35rem;
   height: 2.35rem;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(71, 84, 234, 0.08);
+  border: 1px solid var(--color-border-soft);
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.62rem;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--color-primary-2);
 }
 
 .client-stories__meta {
@@ -165,7 +165,7 @@
   font-style: normal;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #f4f7fb;
+  color: var(--color-text-strong);
 }
 
 .client-stories__role {
@@ -173,7 +173,7 @@
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.68rem;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.58);
+  color: var(--color-text-body);
 }
 
 @keyframes client-story-line-exit {

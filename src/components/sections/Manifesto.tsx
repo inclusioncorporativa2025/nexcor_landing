@@ -12,7 +12,7 @@ const lines = [
   "IMPULSO REAL",
 ];
 
-const DIM_OPACITY = 0.1;
+const DIM_OPACITY = 0.12;
 const LERP = 0.14;
 
 type WordToken = {

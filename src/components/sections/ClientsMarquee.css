@@ -1,7 +1,7 @@
 .clients-marquee {
   position: relative;
   padding: 3rem 0 3.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--color-border-soft);
 }
 
 .clients-marquee__container {
@@ -17,7 +17,7 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   text-align: center;
-  color: rgba(244, 247, 251, 0.55);
+  color: var(--color-text-muted);
 }
 
 .clients-marquee__rows {
@@ -74,9 +74,9 @@
   justify-content: center;
   min-width: 11rem;
   padding: 0.85rem 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-border-soft);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   overflow: hidden;
@@ -87,9 +87,9 @@
 }
 
 .clients-marquee__item:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-  background-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  border-color: var(--color-border-medium);
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(26, 62, 211, 0.08);
 }
 
 .clients-marquee__name {
@@ -98,12 +98,12 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: rgba(244, 247, 251, 0.78);
+  color: rgba(15, 22, 40, 0.72);
   transition: color 0.25s ease;
 }
 
 .clients-marquee__item:hover .clients-marquee__name {
-  color: #f4f7fb;
+  color: var(--color-primary-1);
 }
 
 .clients-marquee__logo {
@@ -111,8 +111,8 @@
   max-width: 7.5rem;
   height: 1.75rem;
   object-fit: contain;
-  filter: brightness(0) invert(1);
-  opacity: 0.72;
+  filter: none;
+  opacity: 0.78;
   transition: opacity 0.25s ease;
 }
 

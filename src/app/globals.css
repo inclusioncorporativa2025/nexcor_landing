@@ -46,6 +46,18 @@ html {
     var(--color-primary-3),
     var(--color-primary-4)
   );
+
+  /* Superficies claras — perla corporativa */
+  --color-surface-white: #ffffff;
+  --color-surface-pearl: #f9faff;
+  --color-surface-pearl-soft: #f4f6fd;
+  --color-surface-pearl-mid: #eef1fa;
+  --color-surface-pearl-glow: #fcfdff;
+  --color-text-strong: #0f1628;
+  --color-text-body: rgba(15, 22, 40, 0.72);
+  --color-text-muted: rgba(15, 22, 40, 0.48);
+  --color-border-soft: rgba(26, 62, 211, 0.12);
+  --color-border-medium: rgba(71, 84, 234, 0.2);
 }
 
 body {

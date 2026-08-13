@@ -25,6 +25,9 @@ const PARTICLE_COUNT_MOBILE = 30;
 const CONNECTION_DISTANCE = 140;
 const MAX_SPEED = 0.28;
 const SIGNAL_SPEED = 0.018;
+const LINE_OPACITY_BASE = 0.24;
+const LINE_OPACITY_ACTIVITY = 0.42;
+const LINE_OPACITY_SYNAPSE = 0.5;
 
 function createParticles(width: number, height: number, count: number): Particle[] {
   return Array.from({ length: count }, () => ({
@@ -155,10 +158,15 @@ export function ParticleMesh() {
           const proximity = 1 - distance / CONNECTION_DISTANCE;
           const activity = (twinkles[i] + twinkles[j]) * 0.5;
           const synapse = (a.spark + b.spark) * 0.35;
-          const opacity = proximity * (0.08 + activity * 0.22 + synapse * 0.35);
+          const opacity = proximity * (
+            LINE_OPACITY_BASE +
+            activity * LINE_OPACITY_ACTIVITY +
+            synapse * LINE_OPACITY_SYNAPSE
+          );
+          const lineOpacity = Math.min(0.78, Math.max(0.14, opacity));
 
-          ctx.strokeStyle = `rgba(130, 185, 255, ${opacity})`;
-          ctx.lineWidth = 0.8 + activity * 0.6;
+          ctx.strokeStyle = `rgba(26, 62, 211, ${lineOpacity})`;
+          ctx.lineWidth = 1 + activity * 0.85;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -183,7 +191,7 @@ export function ParticleMesh() {
         const y = from.y + (to.y - from.y) * signal.progress;
         const fade = 1 - Math.abs(signal.progress - 0.5) * 2;
 
-        ctx.fillStyle = `rgba(180, 230, 255, ${0.35 + fade * 0.55})`;
+        ctx.fillStyle = `rgba(130, 71, 215, ${0.42 + fade * 0.48})`;
         ctx.beginPath();
         ctx.arc(x, y, 1.2 + fade * 1.2, 0, Math.PI * 2);
         ctx.fill();
@@ -205,21 +213,21 @@ export function ParticleMesh() {
             particle.y,
             radius * 4
           );
-          glow.addColorStop(0, `rgba(120, 200, 255, ${twinkle * 0.35})`);
-          glow.addColorStop(1, "rgba(120, 200, 255, 0)");
+          glow.addColorStop(0, `rgba(71, 84, 234, ${twinkle * 0.5})`);
+          glow.addColorStop(1, "rgba(71, 84, 234, 0)");
           ctx.fillStyle = glow;
           ctx.beginPath();
           ctx.arc(particle.x, particle.y, radius * 4, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        ctx.fillStyle = `rgba(210, 235, 255, ${coreAlpha})`;
+        ctx.fillStyle = `rgba(26, 62, 211, ${Math.min(0.92, coreAlpha * 0.95)})`;
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
         ctx.fill();
 
         if (twinkle > 0.72) {
-          ctx.fillStyle = `rgba(255, 255, 255, ${(twinkle - 0.72) * 1.8})`;
+          ctx.fillStyle = `rgba(169, 54, 219, ${(twinkle - 0.72) * 2.2})`;
           ctx.beginPath();
           ctx.arc(particle.x, particle.y, radius * 0.45, 0, Math.PI * 2);
           ctx.fill();

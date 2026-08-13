@@ -1,5 +1,7 @@
 .hero {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 0;
   height: 100svh;
   min-height: 100svh;
   display: flex;
@@ -116,8 +118,7 @@
 }
 
 .hero__content-parallax {
-  transform: translate3d(var(--parallax-x, 0), var(--parallax-y, 0), 0);
-  will-change: transform;
+  will-change: transform, opacity;
 }
 
 .hero__scroll {

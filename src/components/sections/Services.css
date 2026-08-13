@@ -24,7 +24,7 @@
   font-weight: 600;
   line-height: 0.98;
   letter-spacing: -0.04em;
-  color: #f4f7fb;
+  color: var(--color-text-strong);
 }
 
 .services__title-accent {
@@ -43,7 +43,7 @@
   font-size: clamp(0.72rem, 1.05vw, 0.82rem);
   line-height: 1.75;
   letter-spacing: 0.01em;
-  color: rgba(196, 203, 218, 0.72);
+  color: var(--color-text-body);
 }
 
 .services__row {

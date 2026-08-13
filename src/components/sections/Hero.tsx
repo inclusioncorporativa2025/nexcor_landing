@@ -18,7 +18,9 @@ export function Hero() {
   const [isRevealing, setIsRevealing] = useState(false);
   const parallaxRef = useRef({ x: 0, y: 0 });
   const parallaxTargetRef = useRef({ x: 0, y: 0 });
+  const scrollRef = useRef(0);
   const contentParallaxRef = useRef<HTMLDivElement>(null);
+  const scrollIndicatorRef = useRef<HTMLDivElement>(null);
 
   const isReady = shaderReady && minTimePassed;
 
@@ -61,37 +63,60 @@ export function Hero() {
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const hasHover = window.matchMedia("(hover: hover)").matches;
 
-    if (prefersReducedMotion || isMobile || !hasHover) return;
+    if (prefersReducedMotion) return;
 
     let animationFrame = 0;
 
     const handleMouseMove = (event: MouseEvent) => {
+      if (isMobile || !hasHover) return;
+
       parallaxTargetRef.current = {
         x: (event.clientX / window.innerWidth - 0.5) * 18,
         y: (event.clientY / window.innerHeight - 0.5) * 12,
       };
     };
 
+    const handleScroll = () => {
+      scrollRef.current = window.scrollY;
+    };
+
     const tick = () => {
       const current = parallaxRef.current;
       const target = parallaxTargetRef.current;
-      current.x += (target.x - current.x) * 0.07;
-      current.y += (target.y - current.y) * 0.07;
+
+      if (!isMobile && hasHover) {
+        current.x += (target.x - current.x) * 0.07;
+        current.y += (target.y - current.y) * 0.07;
+      }
+
+      const scrollY = scrollRef.current;
+      const progress = Math.min(1, scrollY / (window.innerHeight * 0.9));
+      const scrollShift = scrollY * 0.46;
+      const scale = 1 - progress * 0.07;
+      const contentOpacity = Math.max(0, 1 - progress * 0.95);
 
       const layer = contentParallaxRef.current;
       if (layer) {
-        layer.style.setProperty("--parallax-x", `${current.x}px`);
-        layer.style.setProperty("--parallax-y", `${current.y}px`);
+        layer.style.transform = `translate3d(${current.x}px, calc(${current.y}px - ${scrollShift}px), 0) scale(${scale})`;
+        layer.style.opacity = String(contentOpacity);
+      }
+
+      const indicator = scrollIndicatorRef.current;
+      if (indicator) {
+        indicator.style.opacity = String(Math.max(0, 1 - progress * 2.4));
       }
 
       animationFrame = requestAnimationFrame(tick);
     };
 
+    handleScroll();
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     animationFrame = requestAnimationFrame(tick);
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("scroll", handleScroll);
       cancelAnimationFrame(animationFrame);
     };
   }, []);
@@ -164,7 +189,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="hero__scroll" aria-hidden="true">
+        <div className="hero__scroll" ref={scrollIndicatorRef} aria-hidden="true">
           <span />
         </div>
       </section>
