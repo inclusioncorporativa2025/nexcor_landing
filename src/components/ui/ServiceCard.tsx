@@ -27,12 +27,18 @@ export function ServiceCard({ service }: ServiceCardProps) {
   const [open, setOpen] = useState(false);
   const [activeItem, setActiveItem] = useState<ActiveItem | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [enableHoverFx, setEnableHoverFx] = useState(false);
 
   useEffect(() => {
     setMounted(true);
+    setEnableHoverFx(
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    );
   }, []);
 
   const showHighlight = useCallback((item: HTMLLIElement) => {
+    if (!enableHoverFx) return;
+
     const rect = item.getBoundingClientRect();
     const next: ActiveItem = {
       key: item.dataset.item ?? "",
@@ -55,11 +61,12 @@ export function ServiceCard({ service }: ServiceCardProps) {
 
       return next;
     });
-  }, []);
+  }, [enableHoverFx]);
 
   const hideHighlight = useCallback(() => {
+    if (!enableHoverFx) return;
     setActiveItem(null);
-  }, []);
+  }, [enableHoverFx]);
 
   const handleListFocusOut = useCallback(
     (event: FocusEvent<HTMLUListElement>) => {
@@ -94,6 +101,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
 
   const hoverOverlay =
     mounted &&
+    enableHoverFx &&
     createPortal(
       <div
         className={`service-card__hover-layer${activeItem ? " service-card__hover-layer--visible" : ""}`}
@@ -134,10 +142,10 @@ export function ServiceCard({ service }: ServiceCardProps) {
       <article
         className={`service-card${open ? " service-card--open" : ""}`}
         id={service.id}
-        onClick={() => {
-          if (window.matchMedia("(hover: none)").matches) {
-            setOpen((current) => !current);
-          }
+        onClick={(event) => {
+          if (!window.matchMedia("(hover: none)").matches) return;
+          if ((event.target as HTMLElement).closest(".service-card__panel")) return;
+          setOpen((current) => !current);
         }}
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") {
@@ -153,17 +161,20 @@ export function ServiceCard({ service }: ServiceCardProps) {
           <h3 className="service-card__title">{service.title}</h3>
         </div>
 
-        <div className="service-card__panel">
+        <div
+          className="service-card__panel"
+          onClick={(event) => event.stopPropagation()}
+        >
           <span className="service-card__shine" aria-hidden="true" />
           <ul
             className="service-card__list"
-            onMouseOver={handleListMouseOver}
-            onMouseLeave={hideHighlight}
-            onFocusCapture={handleListFocusIn}
-            onBlurCapture={handleListFocusOut}
+            onMouseOver={enableHoverFx ? handleListMouseOver : undefined}
+            onMouseLeave={enableHoverFx ? hideHighlight : undefined}
+            onFocusCapture={enableHoverFx ? handleListFocusIn : undefined}
+            onBlurCapture={enableHoverFx ? handleListFocusOut : undefined}
           >
             {service.items.map((item) => {
-              const isActive = activeItem?.key === item;
+              const isActive = enableHoverFx && activeItem?.key === item;
 
               return (
                 <li key={item} data-item={item} tabIndex={0}>

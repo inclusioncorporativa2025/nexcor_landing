@@ -5,7 +5,7 @@
   align-items: start;
   max-width: 96rem;
   margin: 0 auto;
-  padding: 5.5rem 1.5rem 0;
+  padding: 5.5rem 1.5rem 5rem;
 }
 
 .manifesto-section .manifesto {
@@ -22,15 +22,29 @@
   .manifesto-section {
     grid-template-columns: 1fr;
     gap: 0;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .manifesto-section .manifesto {
+    min-height: auto;
+    padding-bottom: 2.5rem;
   }
 
   .manifesto-section .client-stories {
-    margin-top: 2rem;
+    margin-top: 1.25rem;
   }
 }
 
 @media (max-width: 640px) {
   .manifesto-section {
-    padding: 3.75rem 1.25rem 0;
+    padding: 2.25rem 1.25rem 3.5rem;
+  }
+
+  .manifesto-section .manifesto {
+    padding-bottom: 1.75rem;
+  }
+
+  .manifesto-section .client-stories {
+    margin-top: 0.75rem;
   }
 }

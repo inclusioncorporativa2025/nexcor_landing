@@ -225,7 +225,11 @@
   }
 
   .client-stories__quote-viewport {
-    min-height: 12rem;
+    min-height: auto;
+  }
+
+  .client-stories__eyebrow {
+    margin: 1.1rem 0 1.25rem;
   }
 }
 

@@ -270,6 +270,8 @@
     max-height: 0;
     margin-top: 0;
     overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
     transform: none;
     transition:
       max-height 0.45s ease,
@@ -277,10 +279,25 @@
       margin-top 0.35s ease;
   }
 
-  .service-card--open .service-card__panel,
-  .service-card:focus-visible .service-card__panel {
-    max-height: 14rem;
+  .service-card--open .service-card__panel {
+    max-height: 32rem;
     margin-top: 1rem;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .service-card:focus-visible .service-card__panel {
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .service-card--open:focus-visible .service-card__panel {
+    max-height: 32rem;
+    margin-top: 1rem;
+    opacity: 1;
+    pointer-events: auto;
   }
 }
 
