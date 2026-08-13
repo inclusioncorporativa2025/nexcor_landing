@@ -47,6 +47,10 @@
   box-shadow: 0 -28px 60px rgba(3, 8, 18, 0.14);
   overflow: hidden;
   color: var(--color-text-strong);
+  transition:
+    background 0.45s ease,
+    box-shadow 0.45s ease,
+    color 0.35s ease;
 }
 
 .below-hero::before {
@@ -106,6 +110,94 @@
 .below-hero__content {
   position: relative;
   z-index: 2;
+}
+
+.below-hero__toolbar {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  z-index: 10;
+}
+
+.below-hero[data-theme="dark"] {
+  background:
+    radial-gradient(
+      ellipse 95% 65% at 50% -6%,
+      rgba(71, 84, 234, 0.14) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 58% 48% at 6% 20%,
+      rgba(71, 84, 234, 0.18) 0%,
+      transparent 64%
+    ),
+    radial-gradient(
+      ellipse 52% 44% at 94% 18%,
+      rgba(169, 54, 219, 0.14) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 48% 38% at 78% 72%,
+      rgba(237, 47, 144, 0.1) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 42% 36% at 18% 78%,
+      rgba(14, 189, 173, 0.08) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 60% 45% at 50% 50%,
+      rgba(26, 62, 211, 0.08) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      168deg,
+      var(--color-surface-pearl-glow) 0%,
+      var(--color-surface-pearl) 34%,
+      var(--color-surface-pearl-soft) 68%,
+      var(--color-surface-pearl-mid) 100%
+    );
+  box-shadow: 0 -28px 60px rgba(0, 0, 0, 0.42);
+}
+
+.below-hero[data-theme="dark"]::before {
+  background: linear-gradient(
+    132deg,
+    rgba(71, 84, 234, 0.1) 0%,
+    rgba(71, 84, 234, 0) 24%,
+    rgba(130, 71, 215, 0.12) 46%,
+    rgba(169, 54, 219, 0.1) 66%,
+    rgba(10, 15, 28, 0.72) 100%
+  );
+}
+
+.below-hero[data-theme="dark"]::after {
+  background:
+    radial-gradient(
+      ellipse 120% 80% at 50% 100%,
+      rgba(26, 62, 211, 0.12) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 70% 50% at 50% 0%,
+      rgba(130, 71, 215, 0.1) 0%,
+      transparent 58%
+    );
+}
+
+.below-hero[data-theme="dark"] .below-hero__grid {
+  background-image:
+    linear-gradient(rgba(71, 84, 234, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(130, 71, 215, 0.07) 1px, transparent 1px);
+  opacity: 0.55;
+}
+
+@media (max-width: 640px) {
+  .below-hero__toolbar {
+    top: 1rem;
+    right: 1.15rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

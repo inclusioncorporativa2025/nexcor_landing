@@ -60,6 +60,18 @@ html {
   --color-border-medium: rgba(71, 84, 234, 0.2);
 }
 
+.below-hero[data-theme="dark"] {
+  --color-surface-pearl: #0a0f1c;
+  --color-surface-pearl-soft: #0d1324;
+  --color-surface-pearl-mid: #111827;
+  --color-surface-pearl-glow: #080d18;
+  --color-text-strong: #f4f7fb;
+  --color-text-body: rgba(244, 247, 251, 0.72);
+  --color-text-muted: rgba(244, 247, 251, 0.48);
+  --color-border-soft: rgba(71, 84, 234, 0.2);
+  --color-border-medium: rgba(130, 71, 215, 0.32);
+}
+
 body {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   line-height: 1.5;
