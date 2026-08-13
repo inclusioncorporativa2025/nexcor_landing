@@ -83,7 +83,12 @@ export function Manifesto() {
     }
 
     const readTarget = () => {
-      const rect = section.getBoundingClientRect();
+      const section = sectionRef.current;
+      if (!section) return 0;
+
+      const scrollRoot =
+        section.closest<HTMLElement>(".manifesto-section") ?? section;
+      const rect = scrollRoot.getBoundingClientRect();
       const viewport = window.innerHeight;
       const startAt = viewport * 0.98;
       const endAt = viewport * 0.28;

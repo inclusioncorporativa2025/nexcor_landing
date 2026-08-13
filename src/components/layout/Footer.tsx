@@ -1,0 +1,65 @@
+import Image from "next/image";
+import "./Footer.css";
+
+const footerLinks = [
+  { label: "Inicio", href: "#inicio" },
+  { label: "Servicios", href: "#servicios" },
+  { label: "Contacto", href: "mailto:contacto@nexcor.es" },
+];
+
+export function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="footer" aria-label="Pie de página">
+      <div className="footer__container">
+        <div className="footer__top">
+          <div className="footer__brand">
+            <a className="footer__logo-link" href="#inicio" aria-label="Nexcor">
+              <span className="footer__logo-stack">
+                <Image
+                  src="/images/nexcor-mark.png"
+                  alt=""
+                  width={72}
+                  height={48}
+                  className="footer__logo-mark"
+                  aria-hidden
+                />
+                <Image
+                  src="/images/nexcor-logo.png"
+                  alt="Nexcor"
+                  width={168}
+                  height={36}
+                  className="footer__logo-wordmark"
+                />
+              </span>
+            </a>
+            <p className="footer__tagline">
+              Tecnología e inteligencia artificial para empresas que quieren
+              crecer.
+            </p>
+          </div>
+
+          <nav className="footer__nav" aria-label="Enlaces del pie de página">
+            <ul className="footer__links">
+              {footerLinks.map((link) => (
+                <li key={link.label}>
+                  <a className="footer__link" href={link.href}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="footer__bottom">
+          <p className="footer__copy">© {year} Nexcor</p>
+          <a className="footer__legal" href="#">
+            Privacidad
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}

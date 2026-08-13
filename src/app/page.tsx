@@ -1,4 +1,5 @@
 import { BelowHero } from "@/components/layout/BelowHero";
+import { Footer } from "@/components/layout/Footer";
 import { ClientsMarquee } from "@/components/sections/ClientsMarquee";
 import { Hero } from "@/components/sections/Hero";
 import { ManifestoSection } from "@/components/sections/ManifestoSection";
@@ -12,6 +13,7 @@ export default function Home() {
         <ClientsMarquee />
         <Services />
         <ManifestoSection />
+        <Footer />
       </BelowHero>
     </main>
   );
