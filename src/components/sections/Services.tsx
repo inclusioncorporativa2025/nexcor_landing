@@ -7,18 +7,14 @@ export function Services() {
     <section className="services" id="servicios">
       <div className="services__container">
         <header className="services__header">
-          <div className="services__header-main">
-            <h2 className="services__title">
-              {servicesIntro.title}{" "}
-              <span className="services__title-muted">
-                {servicesIntro.titleMuted}
-              </span>
-            </h2>
-          </div>
+          <h2 className="services__title">
+            {servicesIntro.title}{" "}
+            <span className="services__title-accent">{servicesIntro.titleMuted}</span>
+          </h2>
           <p className="services__intro">{servicesIntro.description}</p>
         </header>
 
-        <div className="services__grid">
+        <div className="services__row">
           {serviceGroups.map((service) => (
             <ServiceCard key={service.id} service={service} />
           ))}
