@@ -92,6 +92,12 @@
   border-top: 1px solid rgba(26, 62, 211, 0.08);
 }
 
+.footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.15rem;
+}
+
 .footer__copy,
 .footer__legal {
   font-size: 0.68rem;

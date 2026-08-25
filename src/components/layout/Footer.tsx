@@ -1,10 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import "./Footer.css";
 
 const footerLinks = [
   { label: "Inicio", href: "#inicio" },
   { label: "Servicios", href: "#servicios" },
-  { label: "Contacto", href: "mailto:contacto@nexcor.es" },
+  { label: "Contacto", href: "mailto:info@nexcor.es" },
 ];
 
 export function Footer() {
@@ -55,9 +56,14 @@ export function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copy">© {year} Nexcor</p>
-          <a className="footer__legal" href="#">
-            Privacidad
-          </a>
+          <div className="footer__legal-links">
+            <Link className="footer__legal" href="/privacidad">
+              Privacidad
+            </Link>
+            <Link className="footer__legal" href="/condiciones">
+              Condiciones
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
