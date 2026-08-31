@@ -160,7 +160,7 @@ export function Hero() {
                 />
                 <Image
                   src="/images/nexcor-logo.png"
-                  alt="Nexcor"
+                  alt="NexCor"
                   width={420}
                   height={90}
                   priority

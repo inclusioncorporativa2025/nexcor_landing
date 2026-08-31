@@ -10,7 +10,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "IA, Automatización y Software a Medida para Empresas",
   description:
-    "Digitaliza tu empresa con Nexcor: inteligencia artificial, automatización de procesos, CRM, desarrollo web y software a medida. Consultoría tecnológica en España.",
+    "Digitaliza tu empresa con NexCor: inteligencia artificial, automatización de procesos, CRM, desarrollo web y software a medida. Consultoría tecnológica en España.",
   path: "/",
 });
 

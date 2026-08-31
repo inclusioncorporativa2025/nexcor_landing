@@ -5,6 +5,11 @@ import "./Footer.css";
 const footerLinks = [
   { label: "Inicio", href: "#inicio" },
   { label: "Servicios", href: "#servicios" },
+  {
+    label: "Productos",
+    href: "https://timecor.es",
+    external: true,
+  },
   { label: "Contacto", href: "mailto:info@nexcor.es" },
 ];
 
@@ -16,7 +21,7 @@ export function Footer() {
       <div className="footer__container">
         <div className="footer__top">
           <div className="footer__brand">
-            <a className="footer__logo-link" href="#inicio" aria-label="Nexcor">
+            <a className="footer__logo-link" href="#inicio" aria-label="NexCor">
               <span className="footer__logo-stack">
                 <Image
                   src="/images/nexcor-mark.png"
@@ -28,7 +33,7 @@ export function Footer() {
                 />
                 <Image
                   src="/images/nexcor-logo.png"
-                  alt="Nexcor"
+                  alt="NexCor"
                   width={168}
                   height={36}
                   className="footer__logo-wordmark"
@@ -45,7 +50,16 @@ export function Footer() {
             <ul className="footer__links">
               {footerLinks.map((link) => (
                 <li key={link.label}>
-                  <a className="footer__link" href={link.href}>
+                  <a
+                    className="footer__link"
+                    href={link.href}
+                    {...(link.external
+                      ? {
+                          target: "_blank",
+                          rel: "noopener noreferrer",
+                        }
+                      : {})}
+                  >
                     {link.label}
                   </a>
                 </li>
@@ -55,7 +69,7 @@ export function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <p className="footer__copy">© {year} Nexcor</p>
+          <p className="footer__copy">© {year} NexCor</p>
           <div className="footer__legal-links">
             <Link className="footer__legal" href="/privacidad">
               Privacidad

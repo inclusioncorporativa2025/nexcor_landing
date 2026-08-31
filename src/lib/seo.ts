@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: "Nexcor IA Solutions",
-  shortName: "Nexcor",
+  name: "NexCor IA Solutions",
+  shortName: "NexCor",
   url: "https://nexcor.es",
   locale: "es_ES",
   email: "info@nexcor.es",
@@ -11,12 +11,12 @@ export const siteConfig = {
     addressRegion: "Galicia",
     addressCountry: "ES",
   },
-  defaultTitle: "Nexcor | Tecnología e Inteligencia Artificial para Empresas",
-  titleTemplate: "%s | Nexcor",
+  defaultTitle: "NexCor | Tecnología e Inteligencia Artificial para Empresas",
+  titleTemplate: "%s | NexCor",
   defaultDescription:
-    "Nexcor impulsa la transformación digital con inteligencia artificial, automatización de procesos, desarrollo de software a medida y soluciones tecnológicas para empresas en España.",
+    "NexCor impulsa la transformación digital con inteligencia artificial, automatización de procesos, desarrollo de software a medida y soluciones tecnológicas para empresas en España.",
   keywords: [
-    "Nexcor",
+    "NexCor",
     "inteligencia artificial empresas",
     "automatización de procesos",
     "transformación digital",

@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Política de Privacidad",
   description:
-    "Política de privacidad de Nexcor: tratamiento de datos personales, derechos del usuario y cumplimiento del RGPD y la LOPDGDD.",
+    "Política de privacidad de NexCor: tratamiento de datos personales, derechos del usuario y cumplimiento del RGPD y la LOPDGDD.",
   path: "/privacidad",
 });
 
@@ -15,7 +15,7 @@ export default function PrivacidadPage() {
       <h2>Responsable del tratamiento de los datos</h2>
       <p>
         El responsable del tratamiento de tus datos es{" "}
-        <strong>Nexcor IA Solutions</strong> (en adelante, &quot;Nexcor&quot;).
+        <strong>NexCor IA Solutions</strong> (en adelante, &quot;NexCor&quot;).
         Puedes ponerte en contacto con nosotros a través de los siguientes
         medios:
       </p>
@@ -39,7 +39,7 @@ export default function PrivacidadPage() {
 
       <h2>Cumplimiento normativo</h2>
       <p>
-        En Nexcor nos comprometemos a cumplir con las normativas vigentes en
+        En NexCor nos comprometemos a cumplir con las normativas vigentes en
         materia de protección de datos, tales como el Reglamento General de
         Protección de Datos (RGPD) y la Ley Orgánica de Protección de Datos y
         Garantía de los Derechos Digitales (LOPDGDD), así como cualquier otra
@@ -70,7 +70,7 @@ export default function PrivacidadPage() {
           <strong>Gestión de la relación comercial:</strong> Mantener y
           gestionar nuestra relación contigo como cliente, incluyendo la oferta
           y contratación de servicios digitales y el seguimiento de proyectos
-          contratados con Nexcor.
+          contratados con NexCor.
         </li>
         <li>
           <strong>Datos de contacto y empresarios individuales:</strong> Tratar
@@ -104,7 +104,7 @@ export default function PrivacidadPage() {
 
       <h2>Cesión de datos a terceros</h2>
       <p>
-        Nexcor no compartirá tus datos con terceros, salvo que exista una
+        NexCor no compartirá tus datos con terceros, salvo que exista una
         obligación legal. Se podrán ceder, en su caso, a organismos como la
         Agencia Tributaria, entidades financieras o proveedores tecnológicos
         necesarios para la correcta prestación de nuestros servicios —por
@@ -168,7 +168,7 @@ export default function PrivacidadPage() {
 
       <h2>Cambios en esta política</h2>
       <p>
-        Nexcor podrá modificar la presente Política de Privacidad para adaptarla
+        NexCor podrá modificar la presente Política de Privacidad para adaptarla
         a cambios normativos o a la evolución del sitio web. La versión vigente
         estará siempre disponible en esta página con indicación de la fecha de
         actualización.

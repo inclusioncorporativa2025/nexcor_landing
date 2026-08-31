@@ -140,7 +140,7 @@ export function Manifesto() {
   }, [totalWords]);
 
   return (
-    <section ref={sectionRef} className="manifesto" aria-label="Manifiesto Nexcor">
+    <section ref={sectionRef} className="manifesto" aria-label="Manifiesto NexCor">
       <div className="manifesto__grid" aria-hidden="true" />
       <div className="manifesto__container">
         {wordLines.map((row, lineIndex) => (

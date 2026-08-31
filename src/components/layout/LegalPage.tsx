@@ -13,7 +13,7 @@ export function LegalPage({ title, updatedAt, children }: LegalPageProps) {
       <div className="legal-page__glow" aria-hidden="true" />
       <header className="legal-page__header">
         <Link className="legal-page__back" href="/">
-          ← Volver a Nexcor
+          ← Volver a NexCor
         </Link>
         <p className="legal-page__eyebrow">Documento legal</p>
         <h1 className="legal-page__title">{title}</h1>

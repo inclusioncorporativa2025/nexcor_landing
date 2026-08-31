@@ -22,7 +22,7 @@ export function PageLoader({ visible, ready = false, exiting = false }: PageLoad
       className={`loader${visible ? "" : " loader--hidden"}${ready ? " loader--ready" : ""}${exiting ? " loader--exiting" : ""}`}
       role="status"
       aria-live="polite"
-      aria-label="Cargando Nexcor"
+      aria-label="Cargando NexCor"
       aria-hidden={!visible}
     >
       <div className="loader__burst" aria-hidden="true">
@@ -54,7 +54,7 @@ export function PageLoader({ visible, ready = false, exiting = false }: PageLoad
       </div>
 
       <div className="loader__inner">
-        <p className="loader__brand">Nexcor</p>
+        <p className="loader__brand">NexCor</p>
 
         <div className="loader__bar" aria-hidden="true">
           <span className="loader__bar-glow" />
