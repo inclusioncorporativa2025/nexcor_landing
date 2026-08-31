@@ -36,10 +36,13 @@
 @media (max-width: 640px) {
   .manifesto-section {
     padding: 2.25rem 1.25rem 1.75rem;
+    text-align: left;
+    justify-items: start;
   }
 
   .manifesto-section .manifesto {
     padding-bottom: 1.5rem;
+    width: 100%;
   }
 
   .manifesto-section .client-stories {
