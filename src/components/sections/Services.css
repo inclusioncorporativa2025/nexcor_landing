@@ -19,7 +19,7 @@
 .services__title {
   margin: 0;
   max-width: 11ch;
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-family: var(--font-fira), system-ui, sans-serif;
   font-size: clamp(2.75rem, 7vw, 5rem);
   font-weight: 600;
   line-height: 0.98;

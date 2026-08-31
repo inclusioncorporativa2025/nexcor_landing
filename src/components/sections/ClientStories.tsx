@@ -168,9 +168,9 @@ export function ClientStories() {
             phase === "enter" ? " client-stories__author--enter" : ""
           }`}
         >
-          <span className="client-stories__avatar" aria-hidden="true">
+          {/* <span className="client-stories__avatar" aria-hidden="true">
             {story.initials}
-          </span>
+          </span> */}
           <div className="client-stories__meta">
             <cite className="client-stories__name">{story.name}</cite>
             <p className="client-stories__role">{story.role}</p>

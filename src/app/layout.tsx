@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import { Fira_Sans_Condensed, Geist_Mono } from "next/font/google";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  buildPageMetadata,
+  organizationJsonLd,
+  professionalServiceJsonLd,
+  siteConfig,
+  webSiteJsonLd,
+} from "@/lib/seo";
 import "./globals.css";
 
-const geist = Geist({
+const firaSansCondensed = Fira_Sans_Condensed({
   subsets: ["latin"],
-  variable: "--font-geist",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-fira",
   display: "swap",
 });
 
@@ -14,16 +24,19 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Nexcor | Tecnología e Inteligencia Artificial",
-  description:
-    "Nexcor impulsa la transformación digital con soluciones de IA, automatización y software a medida.",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: siteConfig.defaultTitle,
+    template: siteConfig.titleTemplate,
+  },
+  description: siteConfig.defaultDescription,
+  applicationName: siteConfig.shortName,
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "technology",
+  ...buildPageMetadata({ path: "/" }),
 };
 
 export default function RootLayout({
@@ -34,9 +47,18 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${geist.variable} ${geistMono.variable} ${spaceGrotesk.variable}`}
+      className={`${firaSansCondensed.variable} ${geistMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <JsonLd
+          data={[
+            organizationJsonLd(),
+            webSiteJsonLd(),
+            professionalServiceJsonLd(),
+          ]}
+        />
+        {children}
+      </body>
     </html>
   );
 }

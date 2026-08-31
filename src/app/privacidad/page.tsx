@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/layout/LegalPage";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Política de Privacidad | Nexcor",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Política de Privacidad",
   description:
-    "Información sobre el tratamiento de datos personales en el sitio web de Nexcor.",
-};
+    "Política de privacidad de Nexcor: tratamiento de datos personales, derechos del usuario y cumplimiento del RGPD y la LOPDGDD.",
+  path: "/privacidad",
+});
 
 export default function PrivacidadPage() {
   return (

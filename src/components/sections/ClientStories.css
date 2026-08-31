@@ -95,7 +95,7 @@
 
 .client-stories__quote {
   margin: 0;
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-family: var(--font-fira), system-ui, sans-serif;
   font-size: clamp(1.2rem, 1.65vw, 1.65rem);
   font-weight: 600;
   line-height: 1.2;

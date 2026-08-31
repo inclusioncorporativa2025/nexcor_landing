@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/layout/LegalPage";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Condiciones de Servicio | Nexcor",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Condiciones de Servicio",
   description:
-    "Condiciones generales de uso del sitio web y servicios de Nexcor.",
-};
+    "Condiciones generales de uso del sitio web nexcor.es y de los servicios de tecnología, IA y automatización de Nexcor.",
+  path: "/condiciones",
+});
 
 export default function CondicionesPage() {
   return (
