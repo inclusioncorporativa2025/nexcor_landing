@@ -2,15 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import "./Footer.css";
 
-const footerLinks = [
-  { label: "Inicio", href: "#inicio" },
-  { label: "Servicios", href: "#servicios" },
-  {
-    label: "Productos",
-    href: "https://timecor.es",
-    external: true,
-  },
-  { label: "Contacto", href: "mailto:info@nexcor.es" },
+const footerProducts = [
+  { label: "TimeCor", href: "https://timecor.es" },
+  { label: "NormaCor", href: "https://nexcor.es" },
 ];
 
 export function Footer() {
@@ -48,22 +42,44 @@ export function Footer() {
 
           <nav className="footer__nav" aria-label="Enlaces del pie de página">
             <ul className="footer__links">
-              {footerLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    className="footer__link"
-                    href={link.href}
-                    {...(link.external
-                      ? {
-                          target: "_blank",
-                          rel: "noopener noreferrer",
-                        }
-                      : {})}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+              <li>
+                <a className="footer__link" href="#inicio">
+                  Inicio
+                </a>
+              </li>
+              <li>
+                <a className="footer__link" href="#servicios">
+                  Servicios
+                </a>
+              </li>
+
+              <li className="footer__dropdown">
+                <details className="footer__products">
+                  <summary className="footer__link footer__link--summary">
+                    Productos
+                  </summary>
+                  <ul className="footer__submenu">
+                    {footerProducts.map((product) => (
+                      <li key={product.label}>
+                        <a
+                          className="footer__submenu-link"
+                          href={product.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {product.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </li>
+
+              <li>
+                <a className="footer__link" href="mailto:info@nexcor.es">
+                  Contacto
+                </a>
+              </li>
             </ul>
           </nav>
         </div>
