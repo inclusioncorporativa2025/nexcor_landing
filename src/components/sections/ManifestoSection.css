@@ -22,10 +22,13 @@
     grid-template-columns: 1fr;
     gap: 0;
     padding: 3rem 1.5rem 2rem;
+    text-align: left;
+    justify-items: stretch;
   }
 
   .manifesto-section .manifesto {
     padding-bottom: 2rem;
+    width: 100%;
   }
 
   .manifesto-section .client-stories {
